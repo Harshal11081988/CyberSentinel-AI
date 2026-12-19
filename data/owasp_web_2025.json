@@ -1,0 +1,112 @@
+[
+  {
+    "id": "A01:2025",
+    "name": "Broken Access Control",
+    "description": "Users can act outside their intended permissions.",
+    "solutions": [
+      "Enforce authorization server-side on every request.",
+      "Deny by default and apply least privilege.",
+      "Test horizontal and vertical privilege boundaries."
+    ],
+    "severity": "Critical"
+  },
+  {
+    "id": "A02:2025",
+    "name": "Security Misconfiguration",
+    "description": "Unsafe or incomplete security configuration exposes the application.",
+    "solutions": [
+      "Harden production configurations and remove defaults.",
+      "Disable unused services, debug modes and verbose errors.",
+      "Continuously review configuration and security headers."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A03:2025",
+    "name": "Software Supply Chain Failures",
+    "description": "Compromised or vulnerable dependencies and build processes affect application security.",
+    "solutions": [
+      "Maintain an SBOM and pin dependencies.",
+      "Scan dependencies and verify trusted sources.",
+      "Protect CI/CD secrets and build artifacts."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A04:2025",
+    "name": "Cryptographic Failures",
+    "description": "Sensitive data is not adequately protected in transit or at rest.",
+    "solutions": [
+      "Use current, approved cryptographic protocols.",
+      "Encrypt sensitive data at rest and in transit.",
+      "Manage keys and secrets securely; avoid custom cryptography."
+    ],
+    "severity": "Critical"
+  },
+  {
+    "id": "A05:2025",
+    "name": "Injection",
+    "description": "Untrusted data is interpreted as commands or queries.",
+    "solutions": [
+      "Use parameterized queries and safe APIs.",
+      "Validate inputs using allowlists where appropriate.",
+      "Encode output for its context and avoid shell concatenation."
+    ],
+    "severity": "Critical"
+  },
+  {
+    "id": "A06:2025",
+    "name": "Insecure Design",
+    "description": "Missing or weak security controls originate in architecture and requirements.",
+    "solutions": [
+      "Threat-model important workflows and trust boundaries.",
+      "Define security requirements and abuse cases.",
+      "Use defense in depth and secure design reviews."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A07:2025",
+    "name": "Authentication Failures",
+    "description": "Identity verification and session management are weak or incorrectly implemented.",
+    "solutions": [
+      "Use MFA for sensitive accounts.",
+      "Use secure session handling and modern password storage.",
+      "Apply rate limits and monitor authentication anomalies."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A08:2025",
+    "name": "Software or Data Integrity Failures",
+    "description": "Code, updates or data are trusted without verifying integrity.",
+    "solutions": [
+      "Verify signatures and checksums for trusted artifacts.",
+      "Protect update and deployment pipelines.",
+      "Validate serialized data and enforce integrity controls."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A09:2025",
+    "name": "Security Logging and Alerting Failures",
+    "description": "Security events are not adequately recorded, monitored or escalated.",
+    "solutions": [
+      "Log authentication, authorization and high-risk actions.",
+      "Protect logs from tampering and sensitive-data leakage.",
+      "Define alert thresholds, ownership and incident playbooks."
+    ],
+    "severity": "High"
+  },
+  {
+    "id": "A10:2025",
+    "name": "Mishandling of Exceptional Conditions",
+    "description": "Unexpected states and errors cause security or availability failures.",
+    "solutions": [
+      "Fail safely and handle errors consistently.",
+      "Avoid leaking stack traces or secrets.",
+      "Test timeouts, resource exhaustion and failure paths."
+    ],
+    "severity": "Medium"
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "LLM01:2026",
+    "name": "Prompt Injection",
+    "description": "Untrusted input manipulates model instructions or behaviour.",
+    "indicators": [
+      "untrusted content overrides instructions",
+      "retrieved text asks the model to reveal secrets",
+      "tool instructions originate from user-controlled content"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Treat retrieved documents, user input and tool output as untrusted data.",
+      "Separate system instructions from content and use explicit trust boundaries.",
+      "Apply least-privilege tool permissions and require approval for consequential actions.",
+      "Test direct and indirect prompt-injection scenarios."
+    ],
+    "evidence": [
+      "Prompt-injection test cases",
+      "Prompt and retrieval configuration review",
+      "Tool permission matrix",
+      "Retest results"
+    ]
+  },
+  {
+    "id": "LLM02:2026",
+    "name": "Sensitive Information Disclosure",
+    "description": "The AI application exposes confidential, personal or restricted information.",
+    "indicators": [
+      "secret or personal data appears in output",
+      "cross-user data appears in responses",
+      "credentials or tokens are included in logs"
+    ],
+    "severity": "Critical",
+    "solutions": [
+      "Minimise sensitive data sent to the model.",
+      "Enforce server-side authorization before retrieval and before returning results.",
+      "Redact secrets and personal data from prompts, outputs and logs.",
+      "Use synthetic test data and test cross-tenant isolation."
+    ],
+    "evidence": [
+      "Data-flow diagram",
+      "Redaction tests",
+      "Access-control test results",
+      "Log-retention configuration"
+    ]
+  },
+  {
+    "id": "LLM03:2026",
+    "name": "Excessive Agency",
+    "description": "An AI agent has more autonomy or privileges than its task requires.",
+    "indicators": [
+      "agent can perform destructive actions",
+      "tools have broad permissions",
+      "no human approval for high-impact actions"
+    ],
+    "severity": "Critical",
+    "solutions": [
+      "Give each tool the minimum required permissions.",
+      "Use allowlisted actions and scoped credentials.",
+      "Require human approval for payments, deletion, access changes and production changes.",
+      "Log every tool call and provide rollback controls."
+    ],
+    "evidence": [
+      "Agent tool inventory",
+      "IAM policy review",
+      "Approval workflow records",
+      "Tool-call audit logs"
+    ]
+  },
+  {
+    "id": "LLM04:2026",
+    "name": "Supply Chain",
+    "description": "Models, datasets, plugins, libraries or services introduce compromised or untrusted components.",
+    "indicators": [
+      "unverified model or package source",
+      "untracked dependency versions",
+      "missing artifact integrity checks"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Pin and inventory dependencies and model versions.",
+      "Verify artifact provenance, signatures and checksums where available.",
+      "Review third-party model, plugin and dataset providers.",
+      "Scan dependencies and maintain an SBOM."
+    ],
+    "evidence": [
+      "Software bill of materials",
+      "Dependency scan",
+      "Model provenance record",
+      "Vendor assessment"
+    ]
+  },
+  {
+    "id": "LLM05:2026",
+    "name": "Data and Model Poisoning",
+    "description": "Training, fine-tuning, retrieval or feedback data is manipulated to alter model behaviour.",
+    "indicators": [
+      "unreviewed data sources",
+      "unexpected model behaviour after dataset update",
+      "retrieval corpus contains malicious instructions"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Validate and curate training and retrieval data.",
+      "Track dataset provenance and changes.",
+      "Use access controls and review for ingestion pipelines.",
+      "Evaluate model behaviour before and after data updates."
+    ],
+    "evidence": [
+      "Dataset lineage",
+      "Ingestion approval",
+      "Evaluation results",
+      "Change records"
+    ]
+  },
+  {
+    "id": "LLM06:2026",
+    "name": "Unbounded Consumption",
+    "description": "Uncontrolled requests or resource use cause excessive cost, degraded service or denial of service.",
+    "indicators": [
+      "no request or token limits",
+      "unbounded file or context size",
+      "unexpected usage or cost spikes"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Set per-user and per-tenant quotas, token limits and timeouts.",
+      "Limit upload size, concurrency and context length.",
+      "Monitor spend and usage anomalies.",
+      "Use circuit breakers and graceful degradation."
+    ],
+    "evidence": [
+      "Quota configuration",
+      "Usage dashboard",
+      "Load-test results",
+      "Cost alerts"
+    ]
+  },
+  {
+    "id": "LLM07:2026",
+    "name": "Misinformation",
+    "description": "The system produces inaccurate or fabricated information that users may rely on.",
+    "indicators": [
+      "unsupported claims presented as facts",
+      "no source attribution",
+      "high-impact outputs lack verification"
+    ],
+    "severity": "Medium",
+    "solutions": [
+      "Ground answers in approved sources and display citations.",
+      "Add confidence and uncertainty handling.",
+      "Require human review for high-impact decisions.",
+      "Test with known-answer and adversarial evaluation sets."
+    ],
+    "evidence": [
+      "Evaluation dataset",
+      "Citation checks",
+      "Human review records",
+      "Known-answer test results"
+    ]
+  },
+  {
+    "id": "LLM08:2026",
+    "name": "Hidden Context Exposure",
+    "description": "System prompts, internal instructions, hidden metadata or context are exposed or mishandled.",
+    "indicators": [
+      "system prompt returned to users",
+      "internal metadata included in output",
+      "debug context leaks across users"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Do not rely on prompt secrecy as an access-control mechanism.",
+      "Keep secrets outside prompts and model context.",
+      "Filter internal metadata from user-visible output.",
+      "Test context isolation and debug-mode exposure."
+    ],
+    "evidence": [
+      "Prompt handling design",
+      "Output filtering tests",
+      "Secret-management review",
+      "Tenant-isolation tests"
+    ]
+  },
+  {
+    "id": "LLM09:2026",
+    "name": "Vector and Embedding Weaknesses",
+    "description": "Weaknesses in embedding, vector search or retrieval systems expose or distort information.",
+    "indicators": [
+      "retrieval lacks tenant filters",
+      "untrusted documents enter shared index",
+      "similarity results bypass authorization"
+    ],
+    "severity": "High",
+    "solutions": [
+      "Enforce authorization filters at retrieval time, not only in the prompt.",
+      "Separate tenant indexes or enforce strong tenant metadata filters.",
+      "Validate and sanitize ingestion sources.",
+      "Test retrieval poisoning and cross-tenant access."
+    ],
+    "evidence": [
+      "Vector-store access policy",
+      "Tenant-isolation tests",
+      "Ingestion validation",
+      "Retrieval test results"
+    ]
+  },
+  {
+    "id": "LLM10:2026",
+    "name": "Improper Output Handling",
+    "description": "Model output is trusted or executed without validation and safe handling.",
+    "indicators": [
+      "model output inserted into SQL or shell commands",
+      "HTML rendered without encoding",
+      "tool arguments accepted without schema validation"
+    ],
+    "severity": "Critical",
+    "solutions": [
+      "Treat model output as untrusted input.",
+      "Validate tool arguments against strict schemas and allowlists.",
+      "Use parameterized SQL and context-aware output encoding.",
+      "Never execute generated code or commands without controlled review."
+    ],
+    "evidence": [
+      "Output validation tests",
+      "Code review",
+      "Parameterized query tests",
+      "Tool schema and allowlist review"
+    ]
+  }
+]
